@@ -119,3 +119,182 @@ entities:
         type: base64
         optional: true
         name: raw_data
+  - entity: binary_sensor
+    name: Sensor connectivity
+    class: connectivity
+    category: diagnostic
+    dps:
+      - id: 122
+        type: string
+        name: sensor
+        mapping:
+          - dps_val: online
+            value: true
+          - dps_val: offline
+            value: false
+  - entity: binary_sensor
+    name: Sensor battery
+    class: battery
+    category: diagnostic
+    dps:
+      - id: 123
+        type: string
+        name: sensor
+        mapping:
+          - dps_val: low_battery
+            value: true
+          - dps_val: full_battery
+            value: false
+  - entity: select
+    translation_key: temperature_unit
+    category: config
+    dps:
+      - id: 9
+        type: string
+        name: option
+        mapping:
+          - dps_val: c
+            value: celsius
+          - dps_val: f
+            value: fahrenheit
+  - entity: select
+    name: Wind speed unit
+    icon: "mdi:weather-windy"
+    category: config
+    dps:
+      - id: 10
+        type: string
+        name: option
+        mapping:
+          - dps_val: kmph
+            value: km/h
+          - dps_val: mph
+            value: mph
+          - dps_val: mps
+            value: m/s
+          - dps_val: knot
+            value: knot
+  - entity: select
+    name: Pressure unit
+    icon: "mdi:gauge"
+    category: config
+    dps:
+      - id: 11
+        type: string
+        name: option
+        mapping:
+          - dps_val: hpa
+            value: hPa
+          - dps_val: inhg
+            value: inHg
+          - dps_val: mmhg
+            value: mmHg
+  - entity: select
+    name: Rain unit
+    icon: "mdi:weather-rainy"
+    category: config
+    dps:
+      - id: 12
+        type: string
+        name: option
+        mapping:
+          - dps_val: mm
+            value: mm
+          - dps_val: inch
+            value: inch
+  - entity: select
+    name: Light intensity unit
+    icon: "mdi:brightness-5"
+    category: config
+    dps:
+      - id: 101
+        type: string
+        name: option
+        mapping:
+          - dps_val: klux
+            value: klux
+          - dps_val: kfc
+            value: kfc
+          - dps_val: w_m2
+            value: W/m²
+  - entity: select
+    translation_key: time_format
+    icon: "mdi:clock-outline"
+    category: config
+    dps:
+      - id: 18
+        type: string
+        name: option
+        mapping:
+          - dps_val: "12h"
+            value: "12_hour"
+          - dps_val: "24h"
+            value: "24_hour"
+  - entity: select
+    name: Backlight
+    icon: "mdi:brightness-4"
+    category: config
+    dps:
+      - id: 19
+        type: string
+        name: option
+        mapping:
+          - dps_val: "off"
+            value: "off"
+          - dps_val: low
+            value: low
+          - dps_val: middle
+            value: medium
+          - dps_val: high
+            value: high
+  - entity: select
+    name: Date format
+    icon: "mdi:calendar"
+    category: config
+    dps:
+      - id: 124
+        type: string
+        name: option
+        mapping:
+          - dps_val: dd_mm_yyyy
+            value: DD/MM/YYYY
+          - dps_val: mm_dd_yyyy
+            value: MM/DD/YYYY
+  - entity: switch
+    name: Alarm 1 enabled
+    icon: "mdi:alarm"
+    category: config
+    dps:
+      - id: 106
+        type: boolean
+        name: switch
+  - entity: time
+    name: Alarm 1 time
+    icon: "mdi:alarm"
+    category: config
+    dps:
+      - id: 108
+        type: integer
+        name: minute
+        range:
+          min: 0
+          max: 1440
+  - entity: switch
+    name: Alarm 2 enabled
+    icon: "mdi:alarm"
+    category: config
+    dps:
+      - id: 107
+        type: boolean
+        name: switch
+  - entity: time
+    name: Alarm 2 time
+    icon: "mdi:alarm"
+    category: config
+    dps:
+      - id: 109
+        type: integer
+        name: minute
+        range:
+          min: 0
+          max: 1440

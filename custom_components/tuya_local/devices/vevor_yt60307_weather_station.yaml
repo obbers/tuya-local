@@ -119,3 +119,158 @@ entities:
         type: base64
         optional: true
         name: raw_data
+  - entity: binary_sensor
+    name: Sensor connectivity
+    class: connectivity
+    category: diagnostic
+    dps:
+      - id: 122
+        type: string
+        name: sensor
+        mapping:
+          - dps_val: online
+            value: true
+          - dps_val: offline
+            value: false
+  - entity: binary_sensor
+    name: Sensor battery
+    class: battery
+    category: diagnostic
+    dps:
+      - id: 123
+        type: string
+        name: sensor
+        mapping:
+          - dps_val: full_battery
+            value: false
+          - value: true
+  - entity: select
+    translation_key: temperature_unit
+    category: config
+    dps:
+      - id: 9
+        type: string
+        name: option
+        mapping:
+          - dps_val: c
+            value: celsius
+          - dps_val: f
+            value: fahrenheit
+  - entity: select
+    name: Wind speed unit
+    icon: "mdi:weather-windy"
+    category: config
+    dps:
+      - id: 10
+        type: string
+        name: option
+        mapping:
+          - dps_val: kmph
+            value: km/h
+          - dps_val: mph
+            value: mph
+          - dps_val: mps
+            value: m/s
+  - entity: select
+    name: Pressure unit
+    icon: "mdi:gauge"
+    category: config
+    dps:
+      - id: 11
+        type: string
+        name: option
+        mapping:
+          - dps_val: hpa
+            value: hPa
+          - dps_val: inhg
+            value: inHg
+          - dps_val: mmhg
+            value: mmHg
+  - entity: select
+    name: Rain unit
+    icon: "mdi:weather-rainy"
+    category: config
+    dps:
+      - id: 12
+        type: string
+        name: option
+        mapping:
+          - dps_val: mm
+            value: mm
+          - dps_val: inch
+            value: inch
+  - entity: select
+    name: Light intensity unit
+    icon: "mdi:brightness-5"
+    category: config
+    dps:
+      - id: 101
+        type: string
+        name: option
+        mapping:
+          - dps_val: lux
+            value: lux
+          - dps_val: klux
+            value: klux
+  - entity: select
+    name: Time mode
+    icon: "mdi:clock-outline"
+    category: config
+    dps:
+      - id: 18
+        type: string
+        name: option
+        mapping:
+          - dps_val: 12h
+            value: 12-hour
+          - dps_val: 24h
+            value: 24-hour
+  - entity: select
+    name: Backlight
+    icon: "mdi:brightness-4"
+    category: config
+    dps:
+      - id: 19
+        type: string
+        name: option
+        mapping:
+          - dps_val: low
+            value: low
+          - dps_val: middle
+            value: medium
+          - dps_val: high
+            value: high
+  - entity: select
+    name: Date format
+    icon: "mdi:calendar"
+    category: config
+    dps:
+      - id: 124
+        type: string
+        name: option
+        mapping:
+          - dps_val: mm_dd_yyyy
+            value: MM/DD/YYYY
+          - dps_val: dd_mm_yyyy
+            value: DD/MM/YYYY
+          - dps_val: yyyy_mm_dd
+            value: YYYY/MM/DD
+  - entity: switch
+    name: Alarm enabled
+    icon: "mdi:alarm"
+    category: config
+    dps:
+      - id: 106
+        type: boolean
+        name: switch
+  - entity: time
+    name: Alarm time
+    icon: "mdi:alarm"
+    category: config
+    dps:
+      - id: 108
+        type: integer
+        name: minute
+        range:
+          min: 0
+          max: 1439
